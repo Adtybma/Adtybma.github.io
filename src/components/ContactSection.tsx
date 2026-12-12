@@ -145,43 +145,36 @@ export function ContactSection({ onOpenResumePreview }: ContactSectionProps) {
 
             <div className="mt-8 space-y-4">
               {/* Email Card */}
-              <div className="glass-surface flex items-center justify-between gap-4 rounded-xl p-4">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-blue-400 shrink-0">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs text-slate-400">Professional Email</p>
-                    {contact.email ? (
-                      <a
-                        href={`mailto:${contact.email}`}
-                        className="block truncate text-sm font-medium text-white hover:text-blue-400"
-                      >
-                        {contact.email}
-                      </a>
-                    ) : (
-                      <p className="text-sm text-slate-300">
-                        Configurable in <code className="font-mono text-xs text-blue-300">portfolio.ts</code>
-                      </p>
-                    )}
-                  </div>
-                </div>
-                {contact.email && (
-                  <button
-                    type="button"
-                    onClick={() => void copyText(contact.email, 'email')}
-                    aria-label="Copy email address"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-300 hover:border-blue-500 hover:text-white shrink-0 cursor-pointer"
-                  >
-                    {copiedEmail ? (
-                      <Check className="h-4 w-4 text-blue-400" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </button>
-                )}
-              </div>
-
+{contact.email && (
+  <div className="glass-surface flex items-center justify-between gap-4 rounded-xl p-4">
+    <div className="flex min-w-0 items-center gap-3">
+      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-blue-400 shrink-0">
+        <Mail className="h-4 w-4" aria-hidden="true" />
+      </div>
+      <div className="min-w-0">
+        <p className="text-xs text-slate-400">Professional Email</p>
+        <a
+          href={`mailto:${contact.email}`}
+          className="block truncate text-sm font-medium text-white hover:text-blue-400"
+        >
+          {contact.email}
+        </a>
+      </div>
+    </div>
+    <button
+      type="button"
+      onClick={() => void copyText(contact.email, 'email')}
+      aria-label="Copy email address"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-300 hover:border-blue-500 hover:text-white shrink-0 cursor-pointer"
+    >
+      {copiedEmail ? (
+        <Check className="h-4 w-4 text-blue-400" />
+      ) : (
+        <Copy className="h-4 w-4" />
+      )}
+    </button>
+  </div>
+)}
               {/* LinkedIn Card */}
               <div className="glass-surface flex items-center justify-between gap-4 rounded-xl p-4">
                 <div className="flex min-w-0 items-center gap-3">
@@ -289,7 +282,7 @@ export function ContactSection({ onOpenResumePreview }: ContactSectionProps) {
                 Send a Direct Inquiry
               </h3>
               <p className="mt-1 text-xs text-slate-400">
-                Submits directly when a static form endpoint is configured; otherwise opens your default email application or copies the formatted message.
+                Copies your inquiry to the clipboard when direct form delivery is not configured.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -102,7 +102,7 @@ export const portfolioData = {
   },
 
   contact: {
-    email: '[email removed]',
+    email: '',
     linkedinUrl: 'https://www.linkedin.com/in/adtybma/',
     instagramUrl: 'https://www.instagram.com/adtybma/',
     githubUsername: 'adtybma',

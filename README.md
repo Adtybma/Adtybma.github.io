@@ -50,7 +50,7 @@ All portfolio data lives in `src/data/portfolio.ts`:
 
 1. **`profile`**: Brand, name, bio summary, location, photo path (`public/assets/aistudio/WhatsApp_Image_2026-12-12_at_16.25.21_f861ba2e.jpeg`), and CV PDF path (`public/assets/aistudio/CV_Aditya_Bimandaru_2309f93b.pdf`).
 2. **`contact`**:
-   - `email`: `[email removed]` (powers direct `mailto:` links and form fallback).
+   - `email`: Not publicly displayed.
    - `linkedinUrl`, `instagramUrl`, `githubUsername`.
    - `formEndpoint`: Leave empty to use `mailto:` / clipboard fallback, or set a static form endpoint (such as Formspree or Web3Forms) to enable direct form POST submissions.
 3. **`projects`**: Update `status`, `techStack`, `repoUrl`, and `demoUrl` for any of the 9 ZNTH projects as repositories and demos become public.
